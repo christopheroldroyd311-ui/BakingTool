@@ -10,27 +10,36 @@ for actor in actors:
     mesh_comp = actor.get_component_by_class(unreal.StaticMeshComponent)
 
     if not mesh_comp:
-        continue
+        unreal.log_warning("No mesh component")
+    else:
+        mesh = mesh_comp.get_editor_property("static_mesh")
 
-    # Settings (ONLY size here)
+        if mesh:
+            unreal.log(f"Mesh Name: {mesh.get_name()}")
+        else:
+            unreal.log_warning("No mesh assigned")
+
+    #Settings (ONLY size here)
     settings = unreal.MaterialProxySettings()
     settings.set_editor_property("texture_size", unreal.IntPoint(1024, 1024))
+
+
+
 
     # Define what to bake
     material_properties = [
         unreal.MaterialProperty.MP_BASE_COLOR,
         unreal.MaterialProperty.MP_NORMAL,
-        unreal.MaterialProperty.MP_ROUGHNESS
-    ]
+        unreal.MaterialProperty.MP_ROUGHNESS]
 
-    # Bake
-    unreal.MaterialBakingLibrary.bake_materials_for_component(
-        mesh_comp,
-        material_properties,
-        settings,
-        "/Game/BakedMaterials"
-    )
+#     # Bake
+#     unreal.MaterialBakingLibrary.bake_materials_for_component(
+#         mesh_comp,
+#         material_properties,
+#         settings,
+#         "/Game/BakedMaterials"
+#     )
 
-    print(f"Baked: {actor.get_name()}")
+#     print(f"Baked: {actor.get_name()}")
 
-unreal.EditorAssetLibrary.save_loaded_assets()
+# unreal.EditorAssetLibrary.save_loaded_assets()
